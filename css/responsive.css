@@ -1,0 +1,156 @@
+/* ========== MOBILE / SMALL SCREEN NAV (<= 960px) ========== */
+@media (max-width: 960px) {
+  /* Top bar compact brand text */
+  .brand-text {
+    display: none;
+  }
+
+  /* Show hamburger toggle */
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  /* Left drawer container */
+  .site-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 280px;
+    height: 100vh;
+    background-color: #fdfaf5; /* light/off-white theme */
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+    box-shadow: 6px 0 18px rgba(0, 0, 0, 0.2);
+    z-index: 30;
+
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* When nav is open */
+  body.nav-open .site-nav {
+    transform: translateX(0);
+  }
+
+  /* Large logo at top of mobile drawer */
+  .mobile-nav-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 1rem 0.75rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    background-color: #ffffff;
+  }
+
+  .mobile-nav-logo {
+    max-height: 90px;
+    width: auto;
+    display: block;
+  }
+
+  /* Nav list: scrollable column */
+  .nav-list {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.1rem;
+    padding: 0.75rem 1rem 1rem;
+    overflow-y: auto;  /* allow scrolling if menu grows */
+  }
+
+  /* Flat links: no background colors or border radius (same as desktop) */
+  .nav-link {
+    width: 100%;
+    justify-content: space-between;
+    color: #111;
+    padding: 0.6rem 0;
+    background: none !important;
+    border-radius: 0 !important;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+    font-size: 0.98rem;
+  }
+
+  .nav-link:hover {
+    background: none;
+    color: #0e75c2;
+    border-bottom-color: #0e75c2;
+    box-shadow: none;
+  }
+
+  .nav-link.active {
+    background: none;
+    color: #0e75c2;
+    border-bottom-color: #0e75c2;
+  }
+
+  .caret {
+    border-top-color: #111;
+  }
+
+  /* Dropdowns: flat, indented, scrollable if many */
+  .dropdown-menu {
+    position: static;
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+    margin-left: 0.75rem;
+    margin-bottom: 0.25rem;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.25s ease, opacity 0.25s ease;
+  }
+
+  .has-dropdown.open > .dropdown-menu {
+    max-height: 500px; /* enough to show all items */
+    opacity: 1;
+  }
+
+  .dropdown-menu li a {
+    padding: 0.4rem 0;
+    font-size: 0.92rem;
+    color: #333;
+    border-radius: 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+  }
+
+  .dropdown-menu li a:hover {
+    background: none;
+    color: #0e75c2;
+    border-bottom-color: #0e75c2;
+  }
+
+  /* African accent with Tanzania flag at the bottom */
+  .mobile-nav-accent {
+    display: block;
+    flex: 0 0 16px;
+    width: 100%;
+    background-image: repeating-linear-gradient(
+      135deg,
+      #1eb53a,
+      #1eb53a 12px,
+      #fcd116 12px,
+      #fcd116 24px,
+      #000000 24px,
+      #000000 36px,
+      #00a3dd 36px,
+      #00a3dd 48px
+    );
+  }
+
+  /* Overlay covers rest of page when menu is open */
+  .nav-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+
+  body.nav-open .nav-overlay {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}

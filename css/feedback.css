@@ -1,0 +1,233 @@
+/* ===== FEEDBACK AREA SECTION ===== */
+.feedback-area {
+  background: #f7f5f0;           /* off white */
+  padding: 4rem 1.5rem;
+}
+
+.feedback-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+/* Intro */
+.feedback-header {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto 2.4rem;
+}
+
+.feedback-title {
+  font-size: clamp(2rem, 3vw, 2.4rem);
+  font-weight: 800;
+  color: #0a9446;
+  margin-bottom: 0.6rem;
+}
+
+.feedback-text {
+  font-size: 0.98rem;
+  color: #42534d;
+  line-height: 1.7;
+}
+
+.feedback-text.secondary {
+  margin-top: 0.5rem;
+  color: #50665f;
+}
+
+/* Layout */
+.feedback-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+  /* gap: 1rem; */
+  align-items: stretch;
+}
+
+/* LEFT PANEL */
+.feedback-panel-left {
+  background: #0e75c2;
+  color: #ffffff;
+  /* border-radius: 1.4rem; */
+  padding: 1.9rem 1.6rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.15);
+}
+
+.feedback-panel-left h3 {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.feedback-panel-left p {
+  font-size: 0.96rem;
+  line-height: 1.7;
+  opacity: 0.97;
+}
+
+.feedback-panel-left ul {
+  margin: 0.3rem 0 0.4rem;
+  padding-left: 1.1rem;
+  font-size: 0.94rem;
+}
+
+.feedback-panel-left li + li {
+  margin-top: 0.2rem;
+}
+
+.feedback-assure {
+  margin-top: auto;
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+/* FORM PANEL */
+.feedback-panel-form {
+  background: #ffffff;
+  /* border-radius: 1.4rem; */
+  padding: 1.8rem 1.6rem 2rem;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.06);
+}
+
+.feedback-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Two-column rows */
+.form-row-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+/* Fields */
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.field-group label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #0e75c2;
+}
+
+.feedback-form input,
+.feedback-form select,
+.feedback-form textarea {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(14, 117, 194, 0.35);
+  padding: 0.65rem 0.8rem;
+  font-size: 0.92rem;
+  color: #163042;
+  background: #f9fcff;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.feedback-form textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.feedback-form input::placeholder,
+.feedback-form textarea::placeholder {
+  color: #8da3b4;
+}
+
+.feedback-form input:focus,
+.feedback-form select:focus,
+.feedback-form textarea:focus {
+  outline: none;
+  border-color: #0e75c2;
+  background: #ffffff;
+  box-shadow: 0 0 0 2px rgba(14, 117, 194, 0.18);
+  transform: translateY(-1px);
+}
+
+/* Error display */
+.field-error {
+  min-height: 0.9rem;
+  font-size: 0.76rem;
+  color: #c0392b;
+}
+
+/* Submit button */
+.feedback-submit-btn {
+  align-self: flex-start;
+  padding: 0.75rem 1.7rem;
+  /* border-radius: 999px; */
+  border: none;
+  outline: none;
+  cursor: pointer;
+
+  background: #0e75c2;
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.feedback-submit-btn:hover {
+  transform: translateY(-2px);
+  background: #09528a;
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.32);
+}
+
+.feedback-submit-btn:active {
+  transform: translateY(0);
+}
+
+/* Status message */
+.feedback-status {
+  margin-top: 0.4rem;
+  font-size: 0.86rem;
+  color: #155b3c;
+  min-height: 1.1rem;
+}
+
+/* RESPONSIVE */
+@media (max-width: 960px) {
+  .feedback-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .feedback-area {
+    padding: 3rem 1.2rem;
+  }
+
+  .form-row-two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .feedback-panel-left,
+  .feedback-panel-form {
+    padding: 1.5rem 1.3rem 1.7rem;
+  }
+
+  .feedback-submit-btn {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+  }
+}

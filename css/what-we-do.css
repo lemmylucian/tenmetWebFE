@@ -1,0 +1,133 @@
+/* ===============================
+   TEN/MET THEMATIC AREAS
+=============================== */
+.tenmet-themes-section {
+  background-color: #f8f6f1; /* off white */
+  padding: 3.5rem 1rem 3.8rem;
+}
+
+.tenmet-themes-container {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+/* Each row */
+.tenmet-theme-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: center;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+/* Alternate rows: image left, text right */
+.tenmet-theme-row:nth-child(even) {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+}
+
+.tenmet-theme-row:nth-child(even) .tenmet-theme-text {
+  order: 2;
+}
+
+.tenmet-theme-row:nth-child(even) .tenmet-theme-image-wrapper {
+  order: 1;
+}
+
+/* In-view animation */
+.tenmet-theme-row.tenmet-theme-in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Text block */
+.tenmet-theme-text h2 {
+  font-size: 1.35rem;
+  margin-bottom: 0.7rem;
+  color: #0e75c2;
+  font-weight: 700;
+}
+
+.tenmet-theme-text p {
+  font-size: 0.97rem;
+  line-height: 1.8;
+  color: #333333;
+  text-align: justify;
+}
+
+/* Image wrapper with outline effect */
+.tenmet-theme-image-wrapper {
+  position: relative;
+  padding: 0.75rem;
+  outline: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.tenmet-theme-image-wrapper::before {
+  content: "";
+  position: absolute;
+  inset: 0.45rem;
+  border: 1px solid rgba(14, 117, 194, 0.35);
+  pointer-events: none;
+}
+
+.tenmet-theme-image-wrapper img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+/* Hover subtle lift on image only (desktop) */
+@media (hover: hover) {
+  .tenmet-theme-image-wrapper:hover {
+    outline-color: rgba(14, 117, 194, 0.6);
+  }
+}
+
+/* Responsive – tablets & below */
+@media (max-width: 900px) {
+  .tenmet-theme-row,
+  .tenmet-theme-row:nth-child(even) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tenmet-theme-row:nth-child(even) .tenmet-theme-text,
+  .tenmet-theme-row:nth-child(even) .tenmet-theme-image-wrapper {
+    order: initial;
+  }
+}
+
+/* Small screens */
+@media (max-width: 640px) {
+  .tenmet-themes-section {
+    padding: 2.8rem 1rem 3rem;
+  }
+
+  .tenmet-themes-container {
+    gap: 2rem;
+  }
+
+  .tenmet-theme-row {
+    gap: 1.5rem;
+  }
+
+  .tenmet-theme-text h2 {
+    font-size: 1.2rem;
+  }
+
+  .tenmet-theme-text p {
+    font-size: 0.94rem;
+  }
+
+  .tenmet-theme-image-wrapper {
+    padding: 0.6rem;
+  }
+
+  .tenmet-theme-image-wrapper::before {
+    inset: 0.35rem;
+  }
+}

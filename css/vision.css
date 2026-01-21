@@ -1,0 +1,163 @@
+/* =========================================
+   TENMET VISION / MISSION / GOAL SECTION
+========================================= */
+.tenmet-vmg-section {
+  background: linear-gradient(
+    135deg,
+    #0e75c2,
+    #04426f
+  );
+  padding: 4.5rem 1rem;
+  color: #ffffff;
+}
+
+.tenmet-vmg-container {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 2.8rem;
+  align-items: center;
+}
+
+/* LEFT COLUMN */
+.tenmet-vmg-eyebrow {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-weight: 600;
+  opacity: 0.9;
+  margin-bottom: 0.75rem;
+}
+
+.tenmet-vmg-heading {
+  font-size: clamp(1.9rem, 2.4vw + 1rem, 2.6rem);
+  font-weight: 800;
+  margin-bottom: 1.3rem;
+}
+
+.tenmet-vmg-text {
+  font-size: 0.98rem;
+  line-height: 1.8;
+  color: #e3f2ff;
+  margin-bottom: 0.7rem;
+  text-align: justify;
+}
+
+/* RIGHT COLUMN – Tabs + Panels */
+.tenmet-vmg-right {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+/* Tab buttons row */
+.tenmet-vmg-tabs {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+
+/* Individual tab button */
+.tenmet-vmg-tab {
+  flex: 1 1 auto;
+  min-width: 120px;
+  padding: 0.6rem 1rem;
+  border: none;
+  /* border-radius: 999px; */
+  background: rgba(3, 33, 65, 0.6);
+  color: #e9f4ff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  transition:
+    background 0.22s ease,
+    color 0.22s ease,
+    transform 0.15s ease;
+  outline: none;
+}
+
+.tenmet-vmg-tab:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-1px);
+}
+
+.tenmet-vmg-tab.is-active {
+  background: #ffffff;
+  color: #0e75c2;
+}
+
+/* Panels wrapper */
+.tenmet-vmg-panels {
+  background: rgba(3, 33, 65, 0.6);
+  /* border-radius: 18px; */
+  padding: 1.4rem 1.5rem;
+  backdrop-filter: blur(8px);
+}
+
+/* Individual panel */
+.tenmet-vmg-panel {
+  display: none;
+  animation: tenmet-vmg-fade 0.3s ease;
+}
+
+.tenmet-vmg-panel.is-active {
+  display: block;
+}
+
+.tenmet-vmg-panel-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.7rem;
+}
+
+.tenmet-vmg-panel-text {
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: #f3f8ff;
+  text-align: justify;
+}
+
+/* Simple fade animation for panel change */
+@keyframes tenmet-vmg-fade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .tenmet-vmg-container {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tenmet-vmg-right {
+    order: 2;
+  }
+
+  .tenmet-vmg-left {
+    order: 1;
+  }
+}
+
+@media (max-width: 600px) {
+  .tenmet-vmg-tabs {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .tenmet-vmg-tab {
+    width: 100%;
+  }
+
+  .tenmet-vmg-panels {
+    padding: 1.1rem 1.2rem;
+  }
+}
